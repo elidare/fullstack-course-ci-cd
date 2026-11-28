@@ -96,7 +96,7 @@ jobs:
     outputs:
       deployment_success: ${{ steps.final.outcome == 'success' }}
     steps:
-        name: Trigger deployment
+      - name: Trigger deployment
         id: final
         run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
 
