@@ -39,18 +39,13 @@ const blogsWithLikes = [
 
 describe('Blog app', () => {
   beforeEach(async ({ page, request }) => {
-    /* eslint-disable no-console */
-    console.log('Resetting database')
-    const reset = await request.post('/api/testing/reset')
-    console.log('Database reset:', reset.status())
+    await request.post('/api/testing/reset')
 
-    console.log('Creating test users')
-    const user = await request.post('/api/users', {
+    await request.post('/api/users', {
       data: testUser1
     })
-    console.log('User created:', user.status())
+
     await page.goto('/')
-    /* eslint-enable no-console */
   })
 
   test('Login form is shown', async ({ page }) => {
