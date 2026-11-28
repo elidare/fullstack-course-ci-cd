@@ -1,8 +1,5 @@
 name: Deployment pipeline
 
-env:
-  DEPLOY: ${{ github.event_name == 'push' && !contains(join(toJson(github.event.commits.*.message)), '#skip') }}
-
 on:
   push:
     branches:
@@ -90,6 +87,11 @@ jobs:
   
   deploy:
     needs: [test_backend, test_frontend, test_e2e]
+    if: >-  # Don't trigger deploy job at all in PRs
+      ${{
+        github.event_name == 'push' &&
+        !contains(join(github.event.commits.*.message), '#skip')
+      }}
     runs-on: ubuntu-latest
     outputs:
       deployment_success: ${{ steps.final.outcome == 'success' }}
