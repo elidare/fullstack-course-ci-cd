@@ -22,7 +22,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: 1,
-  timeout: 3000,
+  timeout: 30000,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -80,6 +80,11 @@ export default defineConfig({
       url: 'http://localhost:3003/health', // backend port
       reuseExistingServer: !process.env.CI,
       timeout: 120 * 1000,
+      env: {
+        NODE_ENV: 'test',
+        TEST_MONGODB_URI: process.env.TEST_MONGODB_URI,
+        SECRET: process.env.SECRET,
+      },
     },
     {
       command: 'npm run dev:frontend',

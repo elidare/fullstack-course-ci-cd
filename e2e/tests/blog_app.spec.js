@@ -40,6 +40,7 @@ const blogsWithLikes = [
 describe('Blog app', () => {
   beforeEach(async ({ page, request }) => {
     await request.post('/api/testing/reset')
+
     await request.post('/api/users', {
       data: testUser1
     })
