@@ -87,3 +87,14 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
+  
+  deploy:
+    needs: [test_backend, test_frontend, test_e2e]
+    runs-on: ubuntu-latest
+    outputs:
+      deployment_success: ${{ steps.final.outcome == 'success' }}
+    steps:
+      - if: ${{ env.DEPLOY == 'true' }}
+        name: Trigger deployment
+        id: final
+        run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
