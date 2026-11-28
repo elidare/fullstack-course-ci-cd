@@ -63,6 +63,10 @@ jobs:
   test_e2e:
     needs: [build]
     runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      TEST_MONGODB_URI: ${{ secrets.TEST_MONGODB_URI }}
+      SECRET: ${{ secrets.SECRET }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
